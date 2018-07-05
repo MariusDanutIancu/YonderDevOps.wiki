@@ -43,7 +43,7 @@ vim /etc/nginx/nginx.conf
 add following lines to the end of http{} block
 ```
 include /etc/nginx/sites-enabled/*.conf;
-       server_names_hash_bucket_size 64;
+server_names_hash_bucket_size 64;
 ```
 remove everything from include /etc/nginx/conf.d/*.conf to the new added lines
 
@@ -125,7 +125,7 @@ openssl x509 -req -days 365 -in self-ssl.csr -signkey self-ssl.key -out self-ssl
 
 20) Change directory to:
 ```
- cd /etc/nginx/
+cd /etc/nginx/
 ```
 
 21) Add a new server block in nginx config
@@ -212,7 +212,7 @@ systemctl restart nginx
 
 28) Edit host /etc/hosts file and add
 ```
-	10.143.20.2	www.yonder_devops.com yonder_devops.com
+10.143.20.2	www.yonder_devops.com yonder_devops.com
 ```
 
 29) Test in host browser at http://10.143.20.2/
@@ -282,7 +282,7 @@ systemctl restart nginx
 
 
 Others:
-https://www.godaddy.com/garage/how-to-install-and-configure-nginx-on-centos-7/
-https://wiki.centos.org/HowTos/SELinux
-https://www.cyberciti.biz/faq/nginx-self-signed-certificate-tutorial-on-centos-redhat-linux/
-https://www.linode.com/docs/web-servers/nginx/how-to-configure-nginx/
+*https://www.godaddy.com/garage/how-to-install-and-configure-nginx-on-centos-7/
+*https://wiki.centos.org/HowTos/SELinux
+*https://www.cyberciti.biz/faq/nginx-self-signed-certificate-tutorial-on-centos-redhat-linux/
+*https://www.linode.com/docs/web-servers/nginx/how-to-configure-nginx/
