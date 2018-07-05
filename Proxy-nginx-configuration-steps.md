@@ -40,12 +40,12 @@ mkdir /etc/nginx/sites-enabled
 ```
 vim /etc/nginx/nginx.conf
 ```
-add following lines to the end of http{} block
+* add following lines to the end of http{} block
 ```
 include /etc/nginx/sites-enabled/*.conf;
 server_names_hash_bucket_size 64;
 ```
-remove everything from include /etc/nginx/conf.d/*.conf to the new added lines
+* remove everything from include /etc/nginx/conf.d/*.conf to the new added lines
 
 9) Create a file for the server block of your domain
 ```
@@ -169,8 +169,7 @@ systemctl restart nginx
 iptables -A INPUT -m state --state NEW -p tcp --dport 443 -j ACCEPT
 ```
 
-24) Disable chrome cache
-	F12 > network > disable cache
+24) Disable chrome cache: F12 > network > disable cache
 
 25) Test in host browser at https://10.143.20.2/
 
