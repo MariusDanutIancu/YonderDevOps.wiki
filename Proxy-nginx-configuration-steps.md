@@ -52,7 +52,7 @@ server_names_hash_bucket_size 64;
 vim /etc/nginx/sites-available/yonder_devops.com.conf
 ```
 
-```bash
+```nginx
 	server {
    		listen 10.143.20.2:80;
    		server_name yonder_devops.com www.yonder_devops.com;
