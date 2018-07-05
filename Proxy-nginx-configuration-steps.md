@@ -1,6 +1,6 @@
 1) Install an editor: 
 ```
-yum install -y vim
+        yum install -y vim
 ```
 
 2) (OPT)Install nginx: 
