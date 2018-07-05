@@ -76,39 +76,39 @@ SELECT * FROM calendar;
 vim database_script.sh
 ```
 ```bash
-        #!/bin/bash:
+#!/bin/bash:
 
-	# create database
-	db=2018
-	psql -U postgres -c "DROP DATABASE \"$db\""
-	psql -U postgres -c "CREATE DATABASE \"$db\""
-	psql -U postgres -d 2018 -c "CREATE TABLE calendar (id int, weekday varchar, zi varchar, luna varchar, an varchar);"
-	echo "Data created"
+# create database
+db=2018
+psql -U postgres -c "DROP DATABASE \"$db\""
+psql -U postgres -c "CREATE DATABASE \"$db\""
+psql -U postgres -d 2018 -c "CREATE TABLE calendar (id int, weekday varchar, zi varchar, luna varchar, an varchar);"
+echo "Data created"
 
-	# set variables
-	nr_days=$(cal $1 $2 | egrep -v [a-z] |wc -w)
-	printf -v month "%02d" $1
-	year=$2
-	id=$3
-	echo "Variables set"
+# set variables
+nr_days=$(cal $1 $2 | egrep -v [a-z] |wc -w)
+printf -v month "%02d" $1
+year=$2
+id=$3
+echo "Variables set"
 
-	# inserta data
-	for day in $(seq -f "%02g" 1 $nr_days)
-	do
-	        psql -U postgres -d 2018 -c "INSERT INTO calendar VALUES ($id, '-', '$day', '$month', '$year');"
-	        (( id += 1 ))
-	done
-	echo "Data inserted"
+# insert data
+for day in $(seq -f "%02g" 1 $nr_days)
+do
+        psql -U postgres -d 2018 -c "INSERT INTO calendar VALUES ($id, '-', '$day', '$month', '$year');"
+        (( id += 1 ))
+done
+echo "Data inserted"
 
-	# update data
-	psql -U postgres -d 2018 -c "UPDATE calendar ca SET weekday = to_char(to_date(concat(c.zi, ' ', c.luna, ' ', c.an), 'DD-MM-YYYY'), 'Day') from calendar c where ca.id = c.id;"
-	echo "Data updated"
+# update data
+psql -U postgres -d 2018 -c "UPDATE calendar ca SET weekday = to_char(to_date(concat(c.zi, ' ', c.luna, ' ', c.an), 'DD-MM-YYYY'), 'Day') from calendar c where ca.id = c.id;"
+echo "Data updated"
 ```
 15) Run script
 ```
-	$1=month
-	$2=year
-	#3=id
+$1=month
+$2=year
+#3=id
 ```
 
 ```console
