@@ -54,7 +54,7 @@
 	ln -s /etc/nginx/sites-available/yonder_devops.com.conf /etc/nginx/sites-enabled/yourdomain.com.conf
 
 11) Set selinux to permisive
-		setenforce 1
+		setenforce 0
 		getenforce
 
 12) Restart nginx
