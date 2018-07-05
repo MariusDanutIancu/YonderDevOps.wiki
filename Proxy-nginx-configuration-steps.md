@@ -1,57 +1,55 @@
 1) Install an editor: 
 ```
-        yum install -y vim
+yum install -y vim
 ```
 
 2) (OPT)Install nginx: 
 ```
-	yum install -y epel-release
-	yum -y install nginx
+yum install -y epel-release
+yum -y install nginx
 ```
 
 3) Start nginx:
 ```
-	systemctl start nginx
-	systemctl enable nginx
+systemctl start nginx
+systemctl enable nginx
 ```
 
 4) Configure NGINX to serve for your domain
 ```
-	mkdir -p /var/www/yonder_devops.com/public_html
+mkdir -p /var/www/yonder_devops.com/public_html
 ```
 
 5) Create an index file
 ```
-	vim /var/www/yonder_devops.com/public_html/index.html
+vim /var/www/yonder_devops.com/public_html/index.html
 ```
 
 6) Add rights
 ```
-	chmod 755 /var/www/yonder_devops.com/public_html
+chmod 755 /var/www/yonder_devops.com/public_html
 ```
 
 7) Configure nginx to recognize server blocks
 ```
-	mkdir /etc/nginx/sites-available
-	mkdir /etc/nginx/sites-enabled
+mkdir /etc/nginx/sites-available
+mkdir /etc/nginx/sites-enabled
 ```
 
 8) Tell nginx where to look for server blocks
 ```
-	vim /etc/nginx/nginx.conf
+vim /etc/nginx/nginx.conf
 ```
-
-	add following lines to the end of http{} block
+add following lines to the end of http{} block
 ```
-	include /etc/nginx/sites-enabled/*.conf;
-        server_names_hash_bucket_size 64;
+include /etc/nginx/sites-enabled/*.conf;
+       server_names_hash_bucket_size 64;
 ```
-
-    remove everything from include /etc/nginx/conf.d/*.conf to the new added lines
+remove everything from include /etc/nginx/conf.d/*.conf to the new added lines
 
 9) Create a file for the server block of your domain
 ```
-	vim /etc/nginx/sites-available/yonder_devops.com.conf
+vim /etc/nginx/sites-available/yonder_devops.com.conf
 ```
 
 ```
@@ -75,18 +73,18 @@
 
 10) Create a symbolic link between sites-available and sites-enabled
 ```
-	ln -s /etc/nginx/sites-available/yonder_devops.com.conf /etc/nginx/sites-enabled/yourdomain.com.conf
+ln -s /etc/nginx/sites-available/yonder_devops.com.conf /etc/nginx/sites-enabled/yourdomain.com.conf
 ```
 
 11) Set selinux to permisive
 ```
-	setenforce 0
-	getenforce
+setenforce 0
+getenforce
 ```
 
 12) Restart nginx
 ```
-	systemctl restart nginx
+systemctl restart nginx
 ```
 
 13) Test in host browser at http://10.143.20.2/
@@ -95,44 +93,44 @@
 
 14) Create certificate directory
 ```
-	mkdir -p /etc/nginx/ssl/theos.in
+mkdir -p /etc/nginx/ssl/theos.in
 ```
 
 15) Move to certificate directory
 ```
-	cd /etc/nginx/ssl/theos.in
+cd /etc/nginx/ssl/theos.in
 ```
 
 16) Create ssl private key
 ```
-	openssl genrsa -des3 -out self-ssl.key 2048
+openssl genrsa -des3 -out self-ssl.key 2048
 ```
 
 17) Create a certificate signing request (CSR)
 ```
-	openssl req -new -key self-ssl.key -out self-ssl.csr
+openssl req -new -key self-ssl.key -out self-ssl.csr
 ```
 
 18) Remove passphrase for nginx
 ```
-	cp -v self-ssl.{key,original}
-	openssl rsa -in self-ssl.original -out self-ssl.key
-	rm -v self-ssl.original
+cp -v self-ssl.{key,original}
+openssl rsa -in self-ssl.original -out self-ssl.key
+rm -v self-ssl.original
 ```
 
 19) Create certificate
 ```
-	openssl x509 -req -days 365 -in self-ssl.csr -signkey self-ssl.key -out self-ssl.crt
+openssl x509 -req -days 365 -in self-ssl.csr -signkey self-ssl.key -out self-ssl.crt
 ```
 
 20) Change directory to:
 ```
- 	cd /etc/nginx/
+ cd /etc/nginx/
 ```
 
 21) Add a new server block in nginx config
 ```
-	vim /etc/nginx/sites-enabled/yonder_devops.com.conf
+vim /etc/nginx/sites-enabled/yonder_devops.com.conf
 ```
 
 ```
@@ -158,12 +156,12 @@
 
 22) Restart nginx
 ```
-	systemctl restart nginx
+systemctl restart nginx
 ```
 
 23) Open TCP HTTPS port # 443
 ```
-	iptables -A INPUT -m state --state NEW -p tcp --dport 443 -j ACCEPT
+iptables -A INPUT -m state --state NEW -p tcp --dport 443 -j ACCEPT
 ```
 
 24) Disable chrome cache
@@ -175,7 +173,7 @@
 
 26) To redirect http to https edit
 ```
-	vim /etc/nginx/sites-enabled/yonder_devops.com.conf
+vim /etc/nginx/sites-enabled/yonder_devops.com.conf
 ```
 
 ```
@@ -209,7 +207,7 @@
 
 27) Restart nginx
 ```
-	systemctl restart nginx
+systemctl restart nginx
 ```
 
 28) Edit host /etc/hosts file and add
@@ -223,17 +221,17 @@
 
 30) Create a new directory
 ```
-	mkdir -p /var/www/yonder_devops.com/public_html/stagiu
+mkdir -p /var/www/yonder_devops.com/public_html/stagiu
 ```
 
 31) Copy index file
 ```
-	cp /var/www/yonder_devops.com/public_html/index.html /var/www/yonder_devops.com/public_html/stagiu
+cp /var/www/yonder_devops.com/public_html/index.html /var/www/yonder_devops.com/public_html/stagiu
 ```
 
 32) Edit conf file and add a new location
 ```
-	vim /etc/nginx/sites-enabled/yonder_devops.com.conf
+vim /etc/nginx/sites-enabled/yonder_devops.com.conf
 ```
 
 ```
@@ -273,7 +271,7 @@
 
 33) Restart nginx
 ```
-	systemctl restart nginx
+systemctl restart nginx
 ```
 
 34) Test in host browser at http://10.143.20.2/stagiu
