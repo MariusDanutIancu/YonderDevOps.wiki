@@ -132,7 +132,7 @@ cd /etc/nginx/
 ```console
 vim /etc/nginx/sites-enabled/yonder_devops.com.conf
 ```
-```bash
+```nginx
 	server {
                 listen 10.143.20.2:443 ssl http2;
                 server_name yonder_devops.com www.yonder_devops.com;
@@ -178,7 +178,7 @@ iptables -A INPUT -m state --state NEW -p tcp --dport 443 -j ACCEPT
 ```console
 vim /etc/nginx/sites-enabled/yonder_devops.com.conf
 ```
-```bash
+```nginx
 	server {
                 listen 10.143.20.2:80;
                 server_name yonder_devops.com www.yonder_devops.com;
@@ -219,7 +219,7 @@ systemctl restart nginx
 ```
 
 28) Edit host /etc/hosts file and add
-```bash
+```
 10.143.20.2	www.yonder_devops.com yonder_devops.com
 ```
 
@@ -242,7 +242,7 @@ cp /var/www/yonder_devops.com/public_html/index.html /var/www/yonder_devops.com/
 vim /etc/nginx/sites-enabled/yonder_devops.com.conf
 ```
 
-```bash
+```nginx
 	server {
 	        listen 10.143.20.2:80;
 	        server_name yonder_devops.com www.yonder_devops.com;
