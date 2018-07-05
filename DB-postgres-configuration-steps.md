@@ -24,27 +24,27 @@ CREATE DATABASE "2018";
 ```
 
 5) List databases
-```
+```console
 \l
 ```
 
 6) Connect to database
-```
+```console
 \c 2018
 ```
 
 7) Create a table
-```
+```sql
 CREATE TABLE calendar (id int, weekday varchar, zi varchar, luna varchar, an varchar);
 ```
 
 8) List tables
-```
+```console
 \dt
 ```
 
 9) Insert data
-```
+```sql
 INSERT INTO calendar VALUES (1, '-', '01', '01', '2018');
 INSERT INTO calendar VALUES (2, '-', '02', '01', '2018');
 INSERT INTO calendar VALUES (3, '-', '03', '01', '2018');
@@ -52,30 +52,30 @@ INSERT INTO calendar VALUES (4, '-', '25', '01', '2018');
 ```
 
 10) Select data
-```
+```sql
 SELECT * FROM calendar;
 ```
 
 11) Update data
-```
+```sql
 UPDATE calendar ca SET weekday = to_char(to_date(concat(c.zi,' ', c.luna, ' ', c.an), 'DD-MM-YYYY'), 'Day') from calendar c where ca.id = c.id;
 ```
 
 12) Select data
-```
+```sql
 SELECT * FROM calendar;
 ```
 
 13) Disconnect from database
-```
+```console
 \q
 ```
 
 14) Edit bash script
-```
+```console
 vim database_script.sh
 ```
-```
+```bash
         #!/bin/bash:
 
 	# create database
@@ -111,23 +111,23 @@ vim database_script.sh
 	#3=id
 ```
 
-```
+```console
 bash database_script.sh 2 2000 1
 ```
 
 16) Access database
-```	
+```console	
 psql postgres
 \c 2018
 ```
 
 17) Select data
-```
+```sql
 SELECT * FROM calendar;
 ```
 
 18) Exit
-```
+```console
 \q
 logout
 ```
