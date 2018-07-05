@@ -286,3 +286,4 @@ Others:
 *https://wiki.centos.org/HowTos/SELinux
 *https://www.cyberciti.biz/faq/nginx-self-signed-certificate-tutorial-on-centos-redhat-linux/
 *https://www.linode.com/docs/web-servers/nginx/how-to-configure-nginx/
+*https://bjornjohansen.no/optimizing-https-nginx
