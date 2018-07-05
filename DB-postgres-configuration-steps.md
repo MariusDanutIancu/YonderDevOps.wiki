@@ -1,5 +1,5 @@
 1) (OPT)Install:
-```shell
+```console
 yum install postgresql-server postgresql-contrib
 postgresql-setup initdb
 systemctl start postgresql
