@@ -133,11 +133,11 @@ logout
 ```
 
 Others:
-https://www.linode.com/docs/databases/postgresql/how-to-install-postgresql-relational-databases-on-centos-7/
-https://www.postgresql.org/docs/9.0/static/sql-createdatabase.html
-https://www.postgresql.org/docs/7.4/static/functions-formatting.html
-https://stackoverflow.com/questions/8789729/how-to-zero-pad-a-sequence-of-integers-in-bash-so-that-all-have-the-same-width
-https://ryanstutorials.net/bash-scripting-tutorial/#structure
-http://tldp.org/HOWTO/Bash-Prog-Intro-HOWTO.html#toc7
-https://www.linuxquestions.org/questions/programming-9/bash-script-for-printing-days-in-a-specific-month-taking-into-account-a-leap-year-941666/
-https://www.postgresql.org/docs/8.1/static/functions-datetime.html
+* https://www.linode.com/docs/databases/postgresql/how-to-install-postgresql-relational-databases-on-centos-7/
+* https://www.postgresql.org/docs/9.0/static/sql-createdatabase.html
+* https://www.postgresql.org/docs/7.4/static/functions-formatting.html
+* https://stackoverflow.com/questions/8789729/how-to-zero-pad-a-sequence-of-integers-in-bash-so-that-all-have-the-same-width
+* https://ryanstutorials.net/bash-scripting-tutorial/#structure
+* http://tldp.org/HOWTO/Bash-Prog-Intro-HOWTO.html#toc7
+* https://www.linuxquestions.org/questions/programming-9/bash-script-for-printing-days-in-a-specific-month-taking-into-account-a-leap-year-941666/
+* https://www.postgresql.org/docs/8.1/static/functions-datetime.html
