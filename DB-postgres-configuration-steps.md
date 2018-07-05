@@ -1,81 +1,81 @@
 1) (OPT)Install:
-'''
+```
 yum install postgresql-server postgresql-contrib
 postgresql-setup initdb
 systemctl start postgresql
 systemctl enable postgresql
-'''
+```
 
 2) Configure postgresql
-'''
+```
 passwd postgres
 su - postgres
 psql -d template1 -c "ALTER USER postgres WITH PASSWORD 'password1994';"
-'''
+```
 
 3) Access postgresql
-'''
+```
 psql postgres
-'''
+```
 
 4) Create database
-'''
+```
 CREATE DATABASE "2018";
-'''
+```
 
 5) List databases
-'''
+```
 \l
-'''
+```
 
 6) Connect to database
-'''
+```
 \c 2018
-'''
+```
 
 7) Create a table
-'''
+```
 CREATE TABLE calendar (id int, weekday varchar, zi varchar, luna varchar, an varchar);
-'''
+```
 
 8) List tables
-'''
+```
 \dt
-'''
+```
 
 9) Insert data
-'''
+```
 INSERT INTO calendar VALUES (1, '-', '01', '01', '2018');
 INSERT INTO calendar VALUES (2, '-', '02', '01', '2018');
 INSERT INTO calendar VALUES (3, '-', '03', '01', '2018');
 INSERT INTO calendar VALUES (4, '-', '25', '01', '2018');
-'''
+```
 
 10) Select data
-'''
+```
 SELECT * FROM calendar;
-'''
+```
 
 11) Update data
-'''
+```
 UPDATE calendar ca SET weekday = to_char(to_date(concat(c.zi,' ', c.luna, ' ', c.an), 'DD-MM-YYYY'), 'Day') from calendar c where ca.id = c.id;
-'''
+```
 
 12) Select data
-'''
+```
 SELECT * FROM calendar;
-'''
+```
 
 13) Disconnect from database
-'''
+```
 \q
-'''
+```
 
 14) Edit bash script
-'''
+```
 vim database_script.sh
-'''
-'''
+```
+```
         #!/bin/bash:
 
 	# create database
@@ -103,34 +103,34 @@ vim database_script.sh
 	# update data
 	psql -U postgres -d 2018 -c "UPDATE calendar ca SET weekday = to_char(to_date(concat(c.zi, ' ', c.luna, ' ', c.an), 'DD-MM-YYYY'), 'Day') from calendar c where ca.id = c.id;"
 	echo "Data updated"
-'''
+```
 15) Run script
-'''
+```
 	$1=month
 	$2=year
 	#3=id
-'''
+```
 
-'''
+```
 bash database_script.sh 2 2000 1
-'''
+```
 
 16) Access database
-'''	
+```	
 psql postgres
 \c 2018
-'''
+```
 
 17) Select data
-'''
+```
 SELECT * FROM calendar;
-'''
+```
 
 18) Exit
-'''
+```
 \q
 logout
-'''
+```
 
 Others:
 https://www.linode.com/docs/databases/postgresql/how-to-install-postgresql-relational-databases-on-centos-7/
