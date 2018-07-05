@@ -140,6 +140,11 @@ vim /etc/nginx/sites-enabled/yonder_devops.com.conf
 
         ssl_certificate      /etc/nginx/ssl/theos.in/self-ssl.crt;
         ssl_certificate_key  /etc/nginx/ssl/theos.in/self-ssl.key;
+        ssl_session_cache shared:SSL:20m;
+        ssl_session_timeout 180m;
+        ssl_protocols TLSv1 TLSv1.1 TLSv1.2;
+        ssl_prefer_server_ciphers on;
+        ssl_ciphers ECDH+AESGCM:ECDH+AES256:ECDH+AES128:DHE+AES128:!ADH:!AECDH:!MD5;
 
         location / {
                 root /var/www/yonder_devops.com/public_html;
@@ -191,6 +196,12 @@ vim /etc/nginx/sites-enabled/yonder_devops.com.conf
 
 	        ssl_certificate      /etc/nginx/ssl/theos.in/self-ssl.crt;
 	        ssl_certificate_key  /etc/nginx/ssl/theos.in/self-ssl.key;
+                ssl_session_cache shared:SSL:20m;
+                ssl_session_timeout 180m;
+                ssl_protocols TLSv1 TLSv1.1 TLSv1.2;
+                ssl_prefer_server_ciphers on;
+                ssl_ciphers ECDH+AESGCM:ECDH+AES256:ECDH+AES128:DHE+AES128:!ADH:!AECDH:!MD5;
+
 
 	        location / {
 	                root /var/www/yonder_devops.com/public_html;
