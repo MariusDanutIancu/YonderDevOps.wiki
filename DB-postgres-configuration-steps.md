@@ -7,19 +7,19 @@ systemctl enable postgresql
 ```
 
 2) Configure postgresql
-```
+```console
 passwd postgres
 su - postgres
 psql -d template1 -c "ALTER USER postgres WITH PASSWORD 'password1994';"
 ```
 
 3) Access postgresql
-```
+```console
 psql postgres
 ```
 
 4) Create database
-```
+```sql
 CREATE DATABASE "2018";
 ```
 
