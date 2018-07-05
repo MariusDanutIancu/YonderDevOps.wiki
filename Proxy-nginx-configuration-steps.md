@@ -291,8 +291,7 @@ systemctl restart nginx
 
 35) Accept chrome unsecure certificate
 
-##########################################################################
-
+---
 
 Others:
 * https://www.godaddy.com/garage/how-to-install-and-configure-nginx-on-centos-7/
