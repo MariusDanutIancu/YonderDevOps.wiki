@@ -1,3 +1,9 @@
+0) Set selinux to permisive
+```console
+setenforce 0
+getenforce
+```
+
 1) (OPT)Install:
 ```console
 yum install postgresql-server postgresql-contrib
