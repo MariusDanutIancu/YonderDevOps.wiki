@@ -53,22 +53,22 @@ vim /etc/nginx/sites-available/yonder_devops.com.conf
 ```
 
 ```nginx
-	server {
-   		listen 10.143.20.2:80;
-   		server_name yonder_devops.com www.yonder_devops.com;
+server {
+   	listen 10.143.20.2:80;
+   	server_name yonder_devops.com www.yonder_devops.com;
 
-   		location / {
-      		root /var/www/yonder_devops.com/public_html;
+   	location / {
+      	        root /var/www/yonder_devops.com/public_html;
       		index index.html index.htm;
       		try_files $uri $uri/ =404;
-   		}
+   	}
 
-   		error_page 500 502 503 504 /50x.html;
+   	error_page 500 502 503 504 /50x.html;
    		
-   		location = /50x.html {
+   	location = /50x.html {
       		root html;
-   		}
-	}
+   	}
+}
 ```
 
 10) Create a symbolic link between sites-available and sites-enabled
@@ -103,18 +103,18 @@ cd /etc/nginx/ssl/theos.in
 
 16) Create ssl private key
 ```console
-openssl genrsa -des3 -out self-ssl.key 2048
+openssl genrsa -des3 -out self-ssl.key -passout pass:marius 2048
 ```
 
 17) Create a certificate signing request (CSR)
 ```console
-openssl req -new -key self-ssl.key -out self-ssl.csr
+openssl req -new -key self-ssl.key -out self-ssl.csr -passin pass:marius -subj "/C=RO/ST=Iasi/L=Iasi/O=Yonder/OU=Devops/CN=yonder_devops.com"
 ```
 
 18) Remove passphrase for nginx
 ```console
 cp -v self-ssl.{key,original}
-openssl rsa -in self-ssl.original -out self-ssl.key
+openssl rsa -in self-ssl.original -out self-ssl.key -passin pass:marius
 rm -v self-ssl.original
 ```
 
@@ -133,7 +133,7 @@ cd /etc/nginx/
 vim /etc/nginx/sites-enabled/yonder_devops.com.conf
 ```
 ```nginx
-	server {
+server {
                 listen 10.143.20.2:443 ssl http2;
                 server_name yonder_devops.com www.yonder_devops.com;
 
@@ -155,7 +155,7 @@ vim /etc/nginx/sites-enabled/yonder_devops.com.conf
                 location = /50x.html {
                          root html;
                 }
-	}
+}
 ```
 
 22) Restart nginx
@@ -179,15 +179,15 @@ iptables -A INPUT -m state --state NEW -p tcp --dport 443 -j ACCEPT
 vim /etc/nginx/sites-enabled/yonder_devops.com.conf
 ```
 ```nginx
-	server {
+server {
                 listen 10.143.20.2:80;
                 server_name yonder_devops.com www.yonder_devops.com;
 
                 # redirect
                return 301 https://$server_name$request_uri;
-	}
+}
 
-	server {
+server {
 	        listen 10.143.20.2:443 ssl http2;
 	        server_name yonder_devops.com www.yonder_devops.com;
 
@@ -210,7 +210,7 @@ vim /etc/nginx/sites-enabled/yonder_devops.com.conf
 	        location = /50x.html {
 	                root html;
 	        }
-	}
+}
 ```
 
 27) Restart nginx
@@ -282,14 +282,62 @@ vim /etc/nginx/sites-enabled/yonder_devops.com.conf
 	}
 ```
 
-33) Restart nginx
+33) For reverse proxy edit conf
+```console
+vim /etc/nginx/sites-enabled/yonder_devops.com.conf
+```
+```nginx
+server {
+	listen 10.143.20.2:80;
+	server_name yonder_devops.com www.yonder_devops.com;
+
+	# redirect
+	return 301 https://$server_name$request_uri;
+}
+
+server {
+	listen 10.143.20.2:443 ssl http2;
+	server_name yonder_devops.com www.yonder_devops.com;
+
+	ssl_certificate /etc/nginx/ssl/theos.in/self-ssl.crt;
+	ssl_certificate_key /etc/nginx/ssl/theos.in/self-ssl.key;
+        ssl_session_cache shared:SSL:20m;
+        ssl_session_timeout 180m;
+        ssl_protocols TLSv1 TLSv1.1 TLSv1.2;
+        ssl_prefer_server_ciphers on;
+        ssl_ciphers ECDH+AESGCM:ECDH+AES256:ECDH+AES128:DHE+AES128:!ADH:!AECDH:!MD5;
+
+	location / {
+	    root /var/www/yonder_devops.com/public_html;
+	    index index.html index.htm;
+	    try_files $uri $uri/ =404;
+	}
+
+	location /stagiu {
+	    root /var/www/yonder_devops.com/public_html;
+	    index index.html index.htm;
+	    try_files $uri $uri/ =404;
+	}
+
+	location /go_intern {
+    	proxy_pass http://10.143.20.3:18080;
+	}
+
+	error_page 500 502 503 504 /50x.html;
+	location = /50x.html {
+	    root html;
+	}
+}
+```
+
+34) Restart nginx
 ```console
 systemctl restart nginx
 ```
 
-34) Test in host browser at http://10.143.20.2/stagiu
+35) Test in host browser at http://10.143.20.2/stagiu
 
-35) Accept chrome unsecure certificate
+36) Accept chrome unsecure certificate
 
 ---
 
