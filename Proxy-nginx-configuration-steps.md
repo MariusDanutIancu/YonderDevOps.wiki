@@ -1,3 +1,9 @@
+0) Set selinux to permisive
+```console
+setenforce 0
+getenforce
+```
+
 1) Install an editor: 
 ```console
 yum install -y vim
@@ -75,60 +81,53 @@ server {
 ```console
 ln -s /etc/nginx/sites-available/yonder_devops.com.conf /etc/nginx/sites-enabled/yourdomain.com.conf
 ```
-
-11) Set selinux to permisive
-```console
-setenforce 0
-getenforce
-```
-
-12) Restart nginx
+11) Restart nginx
 ```console
 systemctl restart nginx
 ```
 
-13) Test in host browser at http://10.143.20.2/
+12) Test in host browser at http://10.143.20.2/
 
 ---
 
-14) Create certificate directory
+13) Create certificate directory
 ```console
 mkdir -p /etc/nginx/ssl/theos.in
 ```
 
-15) Move to certificate directory
+14) Move to certificate directory
 ```console
 cd /etc/nginx/ssl/theos.in
 ```
 
-16) Create ssl private key
+15) Create ssl private key
 ```console
 openssl genrsa -des3 -out self-ssl.key -passout pass:marius 2048
 ```
 
-17) Create a certificate signing request (CSR)
+16) Create a certificate signing request (CSR)
 ```console
 openssl req -new -key self-ssl.key -out self-ssl.csr -passin pass:marius -subj "/C=RO/ST=Iasi/L=Iasi/O=Yonder/OU=Devops/CN=yonder_devops.com"
 ```
 
-18) Remove passphrase for nginx
+17) Remove passphrase for nginx
 ```console
 cp -v self-ssl.{key,original}
 openssl rsa -in self-ssl.original -out self-ssl.key -passin pass:marius
 rm -v self-ssl.original
 ```
 
-19) Create certificate
+18) Create certificate
 ```console
 openssl x509 -req -days 365 -in self-ssl.csr -signkey self-ssl.key -out self-ssl.crt
 ```
 
-20) Change directory to:
+19) Change directory to:
 ```console
 cd /etc/nginx/
 ```
 
-21) Add a new server block in nginx config
+20) Add a new server block in nginx config
 ```console
 vim /etc/nginx/sites-enabled/yonder_devops.com.conf
 ```
@@ -158,23 +157,23 @@ server {
 }
 ```
 
-22) Restart nginx
+21) Restart nginx
 ```console
 systemctl restart nginx
 ```
 
-23) Open TCP HTTPS port # 443
+22) Open TCP HTTPS port # 443
 ```console
 iptables -A INPUT -m state --state NEW -p tcp --dport 443 -j ACCEPT
 ```
 
-24) Disable chrome cache: F12 > network > disable cache
+23) Disable chrome cache: F12 > network > disable cache
 
-25) Test in host browser at https://10.143.20.2/
+24) Test in host browser at https://10.143.20.2/
 
 ---
 
-26) To redirect http to https edit
+25) To redirect http to https edit
 ```console
 vim /etc/nginx/sites-enabled/yonder_devops.com.conf
 ```
@@ -213,31 +212,31 @@ server {
 }
 ```
 
-27) Restart nginx
+26) Restart nginx
 ```console
 systemctl restart nginx
 ```
 
-28) Edit host /etc/hosts file and add
+27) Edit host /etc/hosts file and add
 ```
 10.143.20.2	www.yonder_devops.com yonder_devops.com
 ```
 
-29) Test in host browser at http://10.143.20.2/
+28) Test in host browser at http://10.143.20.2/
 
 ---
 
-30) Create a new directory
+29) Create a new directory
 ```console
 mkdir -p /var/www/yonder_devops.com/public_html/stagiu
 ```
 
-31) Copy index file
+30) Copy index file
 ```console
 cp /var/www/yonder_devops.com/public_html/index.html /var/www/yonder_devops.com/public_html/stagiu
 ```
 
-32) Edit conf file and add a new location
+31) Edit conf file and add a new location
 ```console
 vim /etc/nginx/sites-enabled/yonder_devops.com.conf
 ```
@@ -282,7 +281,7 @@ vim /etc/nginx/sites-enabled/yonder_devops.com.conf
 	}
 ```
 
-33) For reverse proxy edit conf
+32) For reverse proxy edit conf
 ```console
 vim /etc/nginx/sites-enabled/yonder_devops.com.conf
 ```
@@ -330,14 +329,14 @@ server {
 }
 ```
 
-34) Restart nginx
+33) Restart nginx
 ```console
 systemctl restart nginx
 ```
 
-35) Test in host browser at http://10.143.20.2/stagiu
+34) Test in host browser at http://10.143.20.2/stagiu
 
-36) Accept chrome unsecure certificate
+35) Accept chrome unsecure certificate
 
 ---
 
