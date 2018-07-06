@@ -320,7 +320,7 @@ server {
 	}
 
 	location /go_intern {
-    	proxy_pass http://10.143.20.3:18080;
+    	    proxy_pass http://10.143.20.3:18080;
 	}
 
 	error_page 500 502 503 504 /50x.html;
