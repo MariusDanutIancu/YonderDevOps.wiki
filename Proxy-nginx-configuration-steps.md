@@ -1,5 +1,5 @@
 0) Set selinux to permisive
-```console
+```bash
 setenforce 0
 getenforce
 ```
